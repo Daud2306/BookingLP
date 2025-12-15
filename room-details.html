@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Room Details - Booking.com</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Additional styles for room details page */
+        .room-detail-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px 100px;
+            min-height: 100vh;
+        }
+
+        .back-navigation {
+            margin-bottom: 30px;
+        }
+
+        .btn-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: #c99c5b;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: all 0.3s;
+            padding: 10px 20px;
+            border-radius: 4px;
+            background: rgba(201, 156, 91, 0.1);
+        }
+
+        .btn-back:hover {
+            background: rgba(201, 156, 91, 0.2);
+            transform: translateX(-5px);
+        }
+
+        .room-detail-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eaeaea;
+        }
+
+        .room-title-section h1 {
+            font-size: 42px;
+            color: #0f1724;
+            margin-bottom: 10px;
+            font-weight: 800;
+        }
+
+        .room-rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 18px;
+        }
+
+        .rating-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .room-price-large {
+            font-size: 36px;
+            font-weight: 800;
+            color: #c99c5b;
+            text-align: right;
+        }
+
+        .room-price-large span {
+            display: block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #6b7280;
+            margin-top: 5px;
+        }
+
+        .room-detail-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .room-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .main-room-image {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .room-thumbnails {
+            display: flex;
+            gap: 10px;
+            overflow-x: auto;
+            padding: 10px 0;
+        }
+
+        .thumbnail {
+            width: 100px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.3s;
+            opacity: 0.7;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            opacity: 1;
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .room-info-details {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .room-info-section h2 {
+            font-size: 24px;
+            color: #0f1724;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f0f0f0;
+        }
+
+        .room-description-full {
+            font-size: 16px;
+            line-height: 1.7;
+            color: #4b5563;
+            margin-bottom: 30px;
+        }
+
+        .amenities-grid,
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .amenity-item,
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: #f9f9f9;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .amenity-item:hover,
+        .feature-item:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .amenity-icon,
+        .feature-icon {
+            color: #c99c5b;
+            font-size: 20px;
+            width: 24px;
+            text-align: center;
+        }
+
+        .amenity-text,
+        .feature-text {
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        .room-specs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            background: #f9f7f4;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .spec-item {
+            text-align: center;
+        }
+
+        .spec-icon {
+            font-size: 24px;
+            color: #c99c5b;
+            margin-bottom: 10px;
+        }
+
+        .spec-label {
+            font-size: 12px;
+            color: #6b7280;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .spec-value {
+            font-size: 18px;
+            font-weight: 700;
+            color: #0f1724;
+            margin-top: 5px;
+        }
+
+        .booking-sidebar {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            position: sticky;
+            top: 30px;
+        }
+
+        .booking-sidebar h3 {
+            font-size: 22px;
+            color: #0f1724;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .booking-summary {
+            background: #f9f7f4;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+        }
+
+        .summary-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .summary-item:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .summary-label {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .summary-value {
+            color: #0f1724;
+            font-weight: 600;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #ddd;
+            font-size: 18px;
+            font-weight: 700;
+            color: #c99c5b;
+        }
+
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .form-group-full {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group-full label {
+            font-size: 14px;
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        .form-group-full input,
+        .form-group-full select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: all 0.3s;
+        }
+
+        .form-group-full input:focus,
+        .form-group-full select:focus {
+            outline: none;
+            border-color: #c99c5b;
+            box-shadow: 0 0 0 3px rgba(201, 156, 91, 0.1);
+        }
+
+        .btn-book-now {
+            background: #c99c5b;
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn-book-now:hover {
+            background: #b58a4a;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(201, 156, 91, 0.3);
+        }
+
+        .btn-book-now:active {
+            transform: translateY(0);
+        }
+
+        .guarantee-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            color: #2e7d32;
+            font-size: 14px;
+        }
+
+        .guarantee-icon {
+            font-size: 20px;
+        }
+
+        /* Responsive styles */
+        @media (max-width: 1024px) {
+            .room-detail-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+
+            .booking-sidebar {
+                position: static;
+            }
+
+            .room-specs {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .room-detail-container {
+                padding: 30px 15px 80px;
+            }
+
+            .room-detail-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .room-title-section h1 {
+                font-size: 32px;
+            }
+
+            .room-price-large {
+                text-align: left;
+                font-size: 28px;
+            }
+
+            .main-room-image {
+                height: 300px;
+            }
+
+            .amenities-grid,
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .room-specs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .room-info-details,
+            .booking-sidebar {
+                padding: 20px;
+            }
+
+            .room-title-section h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Navigation (reuse from index.html) -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Booking.com</a>
+            <div class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="#rooms">Rooms</a>
+                <a href="#amenities">Amenities</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+            <div class="navbar-right">
+                <a href="#" class="user-icon"><i class="fas fa-user"></i></a>
+                <span class="phone-number">+1 234 567 8900</span>
+                <button class="btn">Book Now</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Room Detail Content -->
+    <div class="room-detail-container">
+        <div class="back-navigation">
+            <a href="index.html#rooms" class="btn-back">
+                <i class="fas fa-arrow-left"></i> Back to Rooms
+            </a>
+        </div>
+
+        <div class="room-detail-header">
+            <div class="room-title-section">
+                <h1 id="room-title">Twin Room</h1>
+                <div class="room-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                    <span class="rating-text">4.5 (128 reviews)</span>
+                </div>
+            </div>
+            <div class="room-price-large" id="room-price">
+                $92/-
+                <span>Per Night</span>
+            </div>
+        </div>
+
+        <div class="room-detail-content">
+            <div class="room-main-content">
+                <div class="room-gallery">
+                    <img id="main-room-image" src="assets/img/room/room1.jpg" alt="Room" class="main-room-image">
+                    <div class="room-thumbnails" id="room-thumbnails">
+                        <!-- Thumbnails will be added by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="room-info-details">
+                    <div class="room-info-section">
+                        <h2>Room Description</h2>
+                        <p class="room-description-full" id="room-full-description">
+                            Discover the perfect harmony of comfort and convenience in our Twin rooms.
+                            Ideal for friends, family, or colleagues traveling together.
+                        </p>
+                    </div>
+
+                    <div class="room-info-section">
+                        <h2>Amenities</h2>
+                        <div class="amenities-grid" id="room-amenities">
+                            <!-- Amenities will be added by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="room-info-section">
+                        <h2>Room Features</h2>
+                        <div class="features-grid" id="room-features">
+                            <!-- Features will be added by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="room-specs">
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-users"></i></div>
+                            <div class="spec-label">Guests</div>
+                            <div class="spec-value" id="spec-guests">2 Guests</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-bed"></i></div>
+                            <div class="spec-label">Bed Type</div>
+                            <div class="spec-value" id="spec-bed">2 Twin Beds</div>
+                        </div>
+                        <div class="spec-item">
+                            <div class="spec-icon"><i class="fas fa-expand"></i></div>
+                            <div class="spec-label">Room Size</div>
+                            <div class="spec-value" id="spec-size">28 m²</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="booking-sidebar">
+                <h3>Book This Room</h3>
+
+                <div class="booking-summary">
+                    <div class="summary-item">
+                        <span class="summary-label">Room Rate</span>
+                        <span class="summary-value" id="summary-price">$92/night</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Check-in</span>
+                        <span class="summary-value">After 2:00 PM</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Check-out</span>
+                        <span class="summary-value">Before 11:00 AM</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="summary-label">Tax & Fees</span>
+                        <span class="summary-value">Included</span>
+                    </div>
+                    <div class="summary-total">
+                        <span>Total</span>
+                        <span id="summary-total">$184</span>
+                    </div>
+                </div>
+
+                <form class="booking-form" id="booking-form">
+                    <div class="form-group-full">
+                        <label for="checkin-date"><i class="far fa-calendar-alt"></i> Check-in Date</label>
+                        <input type="date" id="checkin-date" required>
+                    </div>
+
+                    <div class="form-group-full">
+                        <label for="checkout-date"><i class="far fa-calendar-alt"></i> Check-out Date</label>
+                        <input type="date" id="checkout-date" required>
+                    </div>
+
+                    <div class="form-group-full">
+                        <label for="guests"><i class="fas fa-users"></i> Guests</label>
+                        <select id="guests" required>
+                            <option value="1">1 Guest</option>
+                            <option value="2" selected>2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group-full">
+                        <label for="room-count"><i class="fas fa-door-closed"></i> Rooms</label>
+                        <select id="room-count" required>
+                            <option value="1" selected>1 Room</option>
+                            <option value="2">2 Rooms</option>
+                            <option value="3">3 Rooms</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn-book-now">
+                        <i class="fas fa-lock"></i> Book Now
+                    </button>
+                </form>
+
+                <div class="guarantee-badge">
+                    <i class="fas fa-shield-alt guarantee-icon"></i>
+                    <span>Best Price Guarantee • Free Cancellation • 24/7 Support</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer (reuse from index.html) -->
+    <footer>
+        <div class="footer-top-content">
+            <div class="footer-col footer-col-info">
+                <h4 class="footer-logo">LUXURYHOTEL</h4>
+                <p>Experience luxury and comfort at our 5-star hotel. We provide exceptional service and amenities for
+                    an unforgettable stay.</p>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Your email address">
+                    <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div class="follow-us">
+                    <p>Follow Us</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-pinterest"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="#rooms">Rooms & Suites</a></li>
+                    <li><a href="#amenities">Amenities</a></li>
+                    <li><a href="#dining">Dining</a></li>
+                    <li><a href="#spa">Spa & Wellness</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <address>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Luxury Street, City, Country</p>
+                    <a href="tel:+12345678900"><i class="fas fa-phone"></i> +1 234 567 8900</a>
+                    <a href="mailto:info@luxuryhotel.com"><i class="fas fa-envelope"></i> info@luxuryhotel.com</a>
+                </address>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#privacy">Privacy Policy</a></li>
+                    <li><a href="#terms">Terms & Conditions</a></li>
+                    <li><a href="#cancellation">Cancellation Policy</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#contact">Contact Us</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Luxury Hotel. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Room details JavaScript
+        document.addEventListener('DOMContentLoaded', function () {
+            console.log('Room details page loaded');
+
+            // Get room data from localStorage
+            const roomData = JSON.parse(localStorage.getItem('selectedRoom'));
+            const roomId = getRoomIdFromURL();
+
+            console.log('Room data from storage:', roomData);
+            console.log('Room ID from URL:', roomId);
+
+            // Fallback data if localStorage is empty
+            const fallbackData = {
+                'twin-room': {
+                    title: 'Twin Room',
+                    price: '$92/-',
+                    description: 'Discover the perfect harmony of comfort and convenience in our Twin rooms. Ideal for friends, family, or colleagues.',
+                    fullDescription: 'Our Twin Room offers a spacious and comfortable environment perfect for two guests. Each room is equipped with two premium twin beds, ensuring a restful night\'s sleep. The room includes a work desk, high-speed Wi-Fi, a flat-screen TV, and a mini-fridge. The private bathroom features luxury toiletries and a rainfall shower.',
+                    amenities: [
+                        { icon: 'fas fa-user-friends', text: '2 Guests' },
+                        { icon: 'fas fa-bed', text: '2 Twin Beds' },
+                        { icon: 'fas fa-bath', text: 'Private Bathroom' },
+                        { icon: 'fas fa-wifi', text: 'Free Wi-Fi' },
+                        { icon: 'fas fa-tv', text: 'Flat-screen TV' },
+                        { icon: 'fas fa-snowflake', text: 'Air Conditioning' },
+                        { icon: 'fas fa-wine-bottle', text: 'Mini Fridge' },
+                        { icon: 'fas fa-coffee', text: 'Coffee Maker' }
+                    ],
+                    features: [
+                        { icon: 'fas fa-expand', text: 'Spacious 28 sqm room' },
+                        { icon: 'fas fa-eye', text: 'City view or garden view options' },
+                        { icon: 'fas fa-volume-mute', text: 'Soundproof windows' },
+                        { icon: 'fas fa-concierge-bell', text: '24-hour room service' },
+                        { icon: 'fas fa-broom', text: 'Daily housekeeping' },
+                        { icon: 'fas fa-tshirt', text: 'Laundry service available' }
+                    ],
+                    images: [
+                        'assets/img/room/room1.jpg',
+                        'assets/img/room/twin-2.jpg',
+                        'assets/img/room/twin-3.jpg'
+                    ],
+                    specs: {
+                        guests: '2 Guests',
+                        bed: '2 Twin Beds',
+                        size: '28 m²'
+                    }
+                },
+                'deluxe-room': {
+                    title: 'Deluxe Room',
+                    price: '$72/-',
+                    description: 'Welcome to our Deluxe Room, where luxury meets comfort in a spacious setting. Ideal for couples seeking a peaceful retreat.',
+                    fullDescription: 'The Deluxe Room offers a premium experience with a king-size bed, separate seating area, and enhanced amenities. Enjoy stunning views, a marble bathroom with soaking tub, and personalized services. Perfect for those seeking luxury and comfort in a serene environment.',
+                    amenities: [
+                        { icon: 'fas fa-user-friends', text: '2 Guests' },
+                        { icon: 'fas fa-bed', text: 'King Size Bed' },
+                        { icon: 'fas fa-bath', text: 'Private Bathroom with Tub' },
+                        { icon: 'fas fa-wifi', text: 'Free Wi-Fi' },
+                        { icon: 'fas fa-tv', text: 'Smart TV' },
+                        { icon: 'fas fa-couch', text: 'Seating Area' },
+                        { icon: 'fas fa-glass-cheers', text: 'Mini Bar' },
+                        { icon: 'fas fa-coffee', text: 'Nespresso Machine' }
+                    ],
+                    features: [
+                        { icon: 'fas fa-expand', text: 'Luxurious 35 sqm suite' },
+                        { icon: 'fas fa-eye', text: 'Panoramic city view' },
+                        { icon: 'fas fa-couch', text: 'Separate seating area' },
+                        { icon: 'fas fa-bath', text: 'Marble bathroom with soaking tub' },
+                        { icon: 'fas fa-gift', text: 'Premium toiletries' },
+                        { icon: 'fas fa-glass-cheers', text: 'Complimentary welcome drink' }
+                    ],
+                    images: [
+                        'assets/img/room/room2.jpg',
+                        'assets/img/room/deluxe-2.jpg',
+                        'assets/img/room/deluxe-3.jpg'
+                    ],
+                    specs: {
+                        guests: '2 Guests',
+                        bed: 'King Size Bed',
+                        size: '35 m²'
+                    }
+                },
+                'single-room': {
+                    title: 'Single Room',
+                    price: '$55/-',
+                    description: 'A cozy and efficient choice for the solo traveler. Enjoy all the essential comforts in a beautifully designed space.',
+                    fullDescription: 'Perfect for the business traveler or solo adventurer, our Single Room offers all the essentials in a compact, well-designed space. Features a comfortable single bed, dedicated work area, high-speed internet, and a sleek, modern bathroom. Everything you need for a productive and comfortable stay.',
+                    amenities: [
+                        { icon: 'fas fa-user', text: '1 Guest' },
+                        { icon: 'fas fa-bed', text: 'Single Bed' },
+                        { icon: 'fas fa-bath', text: 'Private Bathroom' },
+                        { icon: 'fas fa-wifi', text: 'Free Wi-Fi' },
+                        { icon: 'fas fa-tv', text: 'Smart TV' },
+                        { icon: 'fas fa-desktop', text: 'Work Desk' },
+                        { icon: 'fas fa-snowflake', text: 'Air Conditioning' },
+                        { icon: 'fas fa-lock', text: 'Safe' }
+                    ],
+                    features: [
+                        { icon: 'fas fa-expand', text: 'Compact 20 sqm room' },
+                        { icon: 'fas fa-desktop', text: 'Ergonomic work desk' },
+                        { icon: 'fas fa-eye', text: 'City view available' },
+                        { icon: 'fas fa-volume-mute', text: 'Soundproof walls' },
+                        { icon: 'fas fa-bolt', text: 'Express check-in/out' },
+                        { icon: 'fas fa-newspaper', text: 'Daily newspaper' }
+                    ],
+                    images: [
+                        'assets/img/room/room3.jpg',
+                        'assets/img/room/single-2.jpg',
+                        'assets/img/room/single-3.jpg'
+                    ],
+                    specs: {
+                        guests: '1 Guest',
+                        bed: 'Single Bed',
+                        size: '20 m²'
+                    }
+                }
+            };
+
+            // Determine which data to use
+            let displayData = roomData;
+
+            if (!displayData && roomId) {
+                displayData = fallbackData[roomId];
+            } else if (!displayData && !roomId) {
+                // Default to twin room if no data
+                displayData = fallbackData['twin-room'];
+            }
+
+            if (!displayData) {
+                console.error('No room data available');
+                return;
+            }
+
+            // Update page with room data
+            updateRoomDetails(displayData);
+
+            // Setup booking form
+            setupBookingForm(displayData);
+
+            // Helper function to get room ID from URL
+            function getRoomIdFromURL() {
+                const urlParams = new URLSearchParams(window.location.search);
+                return urlParams.get('room');
+            }
+
+            // Update room details on the page
+            function updateRoomDetails(data) {
+                // Update basic info
+                document.getElementById('room-title').textContent = data.title;
+                document.getElementById('room-price').innerHTML = `${data.price} <span>Per Night</span>`;
+                document.getElementById('room-full-description').textContent = data.fullDescription || data.description;
+                document.getElementById('summary-price').textContent = `${data.price}/night`;
+
+                // Update specs
+                if (data.specs) {
+                    document.getElementById('spec-guests').textContent = data.specs.guests;
+                    document.getElementById('spec-bed').textContent = data.specs.bed;
+                    document.getElementById('spec-size').textContent = data.specs.size;
+                }
+
+                // Update amenities
+                const amenitiesContainer = document.getElementById('room-amenities');
+                if (data.amenities && amenitiesContainer) {
+                    amenitiesContainer.innerHTML = '';
+                    data.amenities.forEach(amenity => {
+                        const amenityElement = document.createElement('div');
+                        amenityElement.className = 'amenity-item';
+                        amenityElement.innerHTML = `
+                            <div class="amenity-icon"><i class="${amenity.icon}"></i></div>
+                            <div class="amenity-text">${amenity.text}</div>
+                        `;
+                        amenitiesContainer.appendChild(amenityElement);
+                    });
+                }
+
+                // Update features
+                const featuresContainer = document.getElementById('room-features');
+                if (data.features && featuresContainer) {
+                    featuresContainer.innerHTML = '';
+                    data.features.forEach(feature => {
+                        const featureElement = document.createElement('div');
+                        featureElement.className = 'feature-item';
+                        featureElement.innerHTML = `
+                            <div class="feature-icon"><i class="${feature.icon}"></i></div>
+                            <div class="feature-text">${feature.text}</div>
+                        `;
+                        featuresContainer.appendChild(featureElement);
+                    });
+                }
+
+                // Update images
+                const mainImage = document.getElementById('main-room-image');
+                const thumbnailsContainer = document.getElementById('room-thumbnails');
+
+                if (data.images && data.images.length > 0) {
+                    // Set main image
+                    mainImage.src = data.images[0];
+                    mainImage.alt = data.title;
+
+                    // Create thumbnails
+                    thumbnailsContainer.innerHTML = '';
+                    data.images.forEach((imageSrc, index) => {
+                        const thumbnail = document.createElement('img');
+                        thumbnail.src = imageSrc;
+                        thumbnail.alt = `${data.title} - View ${index + 1}`;
+                        thumbnail.className = 'thumbnail';
+
+                        // Set first thumbnail as active
+                        if (index === 0) {
+                            thumbnail.classList.add('active');
+                        }
+
+                        // Add click event to change main image
+                        thumbnail.addEventListener('click', function () {
+                            mainImage.src = imageSrc;
+
+                            // Update active thumbnail
+                            document.querySelectorAll('.thumbnail').forEach(thumb => {
+                                thumb.classList.remove('active');
+                            });
+                            this.classList.add('active');
+                        });
+
+                        thumbnailsContainer.appendChild(thumbnail);
+                    });
+                }
+            }
+
+            // Setup booking form functionality
+            function setupBookingForm(data) {
+                const bookingForm = document.getElementById('booking-form');
+                const checkinInput = document.getElementById('checkin-date');
+                const checkoutInput = document.getElementById('checkout-date');
+                const guestsSelect = document.getElementById('guests');
+                const totalElement = document.getElementById('summary-total');
+
+                // Set min date to today
+                const today = new Date().toISOString().split('T')[0];
+                checkinInput.min = today;
+
+                // Update checkout min date when checkin changes
+                checkinInput.addEventListener('change', function () {
+                    checkoutInput.min = this.value;
+                    calculateTotal();
+                });
+
+                checkoutInput.addEventListener('change', calculateTotal);
+                guestsSelect.addEventListener('change', calculateTotal);
+
+                // Initial calculation
+                setTimeout(calculateTotal, 100);
+
+                // Handle form submission
+                bookingForm.addEventListener('submit', function (e) {
+                    e.preventDefault();
+
+                    // Get form values
+                    const checkin = checkinInput.value;
+                    const checkout = checkoutInput.value;
+                    const guests = guestsSelect.value;
+                    const rooms = document.getElementById('room-count').value;
+
+                    // Validate dates
+                    if (!checkin || !checkout) {
+                        alert('Please select both check-in and check-out dates.');
+                        return;
+                    }
+
+                    if (new Date(checkout) <= new Date(checkin)) {
+                        alert('Check-out date must be after check-in date.');
+                        return;
+                    }
+
+                    // Calculate nights
+                    const checkinDate = new Date(checkin);
+                    const checkoutDate = new Date(checkout);
+                    const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+
+                    // Prepare booking data
+                    const bookingData = {
+                        room: data.title,
+                        roomId: getRoomIdFromURL(),
+                        checkin: checkin,
+                        checkout: checkout,
+                        nights: nights,
+                        guests: guests,
+                        rooms: rooms,
+                        pricePerNight: parseFloat(data.price.replace(/[^0-9.]/g, '')),
+                        total: parseFloat(totalElement.textContent.replace(/[^0-9.]/g, ''))
+                    };
+
+                    console.log('Booking data:', bookingData);
+
+                    // Save booking to localStorage
+                    localStorage.setItem('currentBooking', JSON.stringify(bookingData));
+
+                    // Redirect to booking page or show confirmation
+                    alert(`Booking confirmed for ${data.title}!\nCheck-in: ${checkin}\nCheck-out: ${checkout}\nTotal: $${bookingData.total}`);
+
+                    // In a real application, you would redirect to a booking confirmation page
+                    // window.location.href = 'booking-confirmation.html';
+                });
+
+                // Calculate total price
+                function calculateTotal() {
+                    const checkin = checkinInput.value;
+                    const checkout = checkoutInput.value;
+
+                    if (!checkin || !checkout) {
+                        totalElement.textContent = '$0';
+                        return;
+                    }
+
+                    // Calculate nights
+                    const checkinDate = new Date(checkin);
+                    const checkoutDate = new Date(checkout);
+                    const nights = Math.ceil((checkoutDate - checkinDate) / (1000 * 60 * 60 * 24));
+
+                    if (nights <= 0) {
+                        totalElement.textContent = '$0';
+                        return;
+                    }
+
+                    // Get price per night
+                    const priceMatch = data.price.match(/\$([0-9.]+)/);
+                    const pricePerNight = priceMatch ? parseFloat(priceMatch[1]) : 0;
+
+                    // Calculate total
+                    const total = pricePerNight * nights;
+                    totalElement.textContent = `$${total}`;
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+    <title>Booking.com - Luxury Stays</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+    <header class="navbar">
+        <div class="container">
+            <a href="#" class="logo">Booking.com</a>
+            <nav class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Rooms</a>
+                <a href="#">FAQs</a>
+                <a href="#">Blog</a>
+                <a href="#">Contact</a>
+            </nav>
+            <div class="navbar-right">
+                <a href="#" class="user-icon">👤</a>
+                <span class="phone-number">+00 123 456 789</span>
+                <button class="btn">Request a Quote</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero-slider">
+        <div class="carousel-indicators"></div>
+        <div class="hero-content">
+            <div class="hero-top">
+                <h1>Your Trusted<br>Partner for<br>Memorable Stays.</h1>
+                <div class="carousel-controls">
+                    <button class="carousel-arrow" id="prev-btn">❮</button>
+                    <button class="carousel-arrow" id="next-btn">❯</button>
+                </div>
+            </div>
+
+            <div class="booking-wrapper">
+                <form class="booking-form">
+                    <div class="form-group">
+                        <label for="check-in">Check-in</label>
+                        <input type="date" id="check-in" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="check-out">Check-out</label>
+                        <input type="date" id="check-out" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rooms">Rooms</label>
+                        <input type="number" id="rooms" value="1" min="1" required>
+                    </div>
+                    <button type="submit" class="btn-book">Search Now</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section">
+        <div class="container about-container-flex">
+            <div class="about-text">
+                <h2>Where Comfort Meets<br>Exceptional Hospitality</h2>
+                <p>At Booking.com, we're dedicated to making every stay remarkable. From warm welcomes to seamless
+                    service, we ensure your travel experience is as comfortable and memorable as possible.</p>
+            </div>
+            <button class="btn btn-know-more">Know More</button>
+        </div>
+
+        <div class="container">
+            <div class="about-section-bottom">
+                <!-- Desktop Grid -->
+                <div class="rooms-grid">
+                    <div class="room-card">
+                        <img src="assets/img/room/luxury.jpg" alt="Luxury Room">
+                        <h3>Luxury Room</h3>
+                    </div>
+                    <div class="room-card">
+                        <img src="assets/img/room/classic.jpg" alt="Classic Suite">
+                        <h3>Classic Suite</h3>
+                    </div>
+                    <div class="room-card">
+                        <img src="assets/img/room/deluxe.jpg" alt="Deluxe Room">
+                        <h3>Deluxe Room</h3>
+                    </div>
+                </div>
+
+                <!-- Mobile Carousel -->
+                <div class="rooms-carousel-mobile">
+                    <div class="rooms-carousel-track">
+                        <div class="room-card-slide active" data-index="0">
+                            <img src="assets/img/room/luxury.jpg" alt="Luxury Room">
+                            <h3>Luxury Room</h3>
+                        </div>
+                        <div class="room-card-slide" data-index="1">
+                            <img src="assets/img/room/classic.jpg" alt="Classic Suite">
+                            <h3>Classic Suite</h3>
+                        </div>
+                        <div class="room-card-slide" data-index="2">
+                            <img src="assets/img/room/deluxe.jpg" alt="Deluxe Room">
+                            <h3>Deluxe Room</h3>
+                        </div>
+                    </div>
+
+                    <div class="rooms-carousel-controls">
+                        <button class="carousel-arrow rooms-prev">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <div class="rooms-carousel-indicators">
+                            <button class="rooms-indicator active" data-index="0"></button>
+                            <button class="rooms-indicator" data-index="1"></button>
+                            <button class="rooms-indicator" data-index="2"></button>
+                        </div>
+                        <button class="carousel-arrow rooms-next">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item stat-guests">
+                        <i class="fas fa-smile"></i>
+                        <h4>100k+</h4>
+                        <p>Happy Guests</p>
+                    </div>
+                    <div class="stat-item stat-properties">
+                        <i class="fas fa-building"></i>
+                        <h4>120+</h4>
+                        <p>Properties</p>
+                    </div>
+                    <div class="stat-item stat-countries">
+                        <i class="fas fa-globe"></i>
+                        <h4>50+</h4>
+                        <p>Countries</p>
+                    </div>
+                    <div class="stat-item stat-rooms">
+                        <i class="fas fa-door-open"></i>
+                        <h4>428+</h4>
+                        <p>Rooms</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Suites Section -->
+    <section class="featured-suites-section">
+        <div class="container featured-container">
+            <div class="featured-text-content">
+                <p class="available-suites-label">Available Suites</p>
+                <h2>Experience the Elegance of Our Featured Suites</h2>
+                <p class="featured-description">Discover our carefully curated selection of luxury suites designed to
+                    provide the ultimate comfort and unforgettable experiences for every type of traveler.</p>
+            </div>
+            <div class="featured-carousel-controls">
+                <button class="carousel-arrow control-prev">❮</button>
+                <button class="carousel-arrow control-next">❯</button>
+            </div>
+        </div>
+
+        <div class="featured-gallery-wrapper">
+            <div class="suites-carousel-container">
+                <div class="suites-carousel" id="suites-carousel">
+                    <div class="suite-card">
+                        <img src="assets/img/suite/family.jpg" alt="Family Suite" class="suite-img">
+                        <div class="suite-info">
+                            <h3>Family Suite</h3>
+                            <p>Spacious suite perfect for families with children. Features separate living area and
+                                kid-friendly amenities.</p>
+                            <div class="suite-amenities">
+                                <span class="amenity"><i class="fas fa-wifi"></i> Free Wifi</span>
+                                <span class="amenity"><i class="fas fa-utensils"></i> Breakfast & Dinner</span>
+                                <span class="amenity"><i class="fas fa-tv"></i> Smart TV</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="suite-card">
+                        <img src="assets/img/suite/presidential.jpg" alt="Presidential Suite" class="suite-img">
+                        <div class="suite-info">
+                            <h3>Presidential Suite</h3>
+                            <p>The ultimate luxury experience with panoramic views, private butler service, and premium
+                                amenities.</p>
+                            <div class="suite-amenities">
+                                <span class="amenity"><i class="fas fa-wifi"></i> Free Wifi</span>
+                                <span class="amenity"><i class="fas fa-utensils"></i> Breakfast & Dinner</span>
+                                <span class="amenity"><i class="fas fa-cocktail"></i> Mini Bar</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="suite-card">
+                        <img src="assets/img/suite/deluxe.jpg" alt="Deluxe Suite" class="suite-img">
+                        <div class="suite-info">
+                            <h3>Deluxe Suite</h3>
+                            <p>Modern elegance with premium comfort. Perfect for couples seeking a romantic getaway.</p>
+                            <div class="suite-amenities">
+                                <span class="amenity"><i class="fas fa-wifi"></i> Free Wifi</span>
+                                <span class="amenity"><i class="fas fa-mug-hot"></i> Coffee Maker</span>
+                                <span class="amenity"><i class="fas fa-car"></i> Free Parking</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="suite-card">
+                        <img src="assets/img/suite/executive.jpg" alt="Executive Suite" class="suite-img">
+                        <div class="suite-info">
+                            <h3>Executive Suite</h3>
+                            <p>Perfect for business travelers with dedicated workspace, meeting area, and premium
+                                business amenities.</p>
+                            <div class="suite-amenities">
+                                <span class="amenity"><i class="fas fa-wifi"></i> High-Speed Wifi</span>
+                                <span class="amenity"><i class="fas fa-desktop"></i> Work Desk</span>
+                                <span class="amenity"><i class="fas fa-concierge-bell"></i> 24/7 Service</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Amenities Section -->
+    <section class="amenities-section">
+        <div class="container amenities-container">
+            <div class="amenities-text-content">
+                <p class="amenities-label">Amenities</p>
+                <h2>Enjoy a World of Luxurious Amenities.</h2>
+                <p class="amenities-description">Pamper yourself with an array of luxurious amenities designed to
+                    enhance your stay and create a truly indulgent experience.</p>
+            </div>
+        </div>
+
+        <!-- Dropdown untuk mobile -->
+        <div class="container amenities-dropdown-container">
+            <select class="amenities-dropdown" id="amenities-dropdown">
+                <option value="spa-wellness">Spa & Wellness</option>
+                <option value="restaurant">Restaurant</option>
+                <option value="swimming-pool">Swimming Pool</option>
+                <option value="gym-fitness">Gym & Fitness</option>
+            </select>
+        </div>
+
+        <!-- Tombol kategori (tetap untuk desktop) -->
+        <div class="container amenities-buttons-container">
+            <div class="amenity-button active-amenity" data-amenity="spa-wellness">
+                <i class="fas fa-spa"></i>
+                <div class="amenity-button-text">
+                    <h4>Spa & Wellness</h4>
+                    <p>Open Daily</p>
+                </div>
+            </div>
+            <div class="amenity-button" data-amenity="restaurant">
+                <i class="fas fa-utensils"></i>
+                <div class="amenity-button-text">
+                    <h4>Restaurant</h4>
+                    <p>Breakfast & Dinner</p>
+                </div>
+            </div>
+            <div class="amenity-button" data-amenity="swimming-pool">
+                <i class="fas fa-swimmer"></i>
+                <div class="amenity-button-text">
+                    <h4>Swimming Pool</h4>
+                    <p>Open Daily</p>
+                </div>
+            </div>
+            <div class="amenity-button" data-amenity="gym-fitness">
+                <i class="fas fa-dumbbell"></i>
+                <div class="amenity-button-text">
+                    <h4>Gym & Fitness</h4>
+                    <p>Open Daily</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Single image untuk mobile -->
+        <div class="container">
+            <div class="amenity-single-image" id="amenity-single-image">
+                <img src="/assets/img/amenities/spa/1.jpg" alt="Spa & Wellness" id="amenity-main-image">
+            </div>
+        </div>
+
+        <!-- Grid images (tetap untuk desktop) -->
+        <div class="container amenities-grid-container">
+            <div class="amenities-image-grid">
+                <div class="div1 amenity-image">
+                    <img src="/assets/img/amenities/spa/1.jpg" alt="Spa & Wellness">
+                </div>
+                <div class="div2 amenity-image">
+                    <img src="/assets/img/amenities/restaurant/1.jpg" alt="Restaurant">
+                </div>
+                <div class="div3 amenity-image">
+                    <img src="/assets/img/amenities/pool/1.jpg" alt="Swimming Pool">
+                </div>
+                <div class="div4 amenity-image">
+                    <img src="/assets/img/amenities/gym/1.jpg" alt="Gym & Fitness">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Room Gallery Section -->
+    <section class="room-gallery-section">
+        <div class="container room-gallery-container">
+            <div class="room-gallery-text-content">
+                <p class="room-gallery-label">Available Rooms</p>
+                <h2>Explore Our Finest<br>Room Listings.</h2>
+                <p class="room-gallery-description">Experience superb comfort and luxury at our hotel, where every
+                    detail is designed to exceed your expectations.</p>
+            </div>
+            <div class="room-gallery-carousel-controls">
+                <button class="carousel-arrow control-prev-room">❮</button>
+                <button class="carousel-arrow control-next-room">❯</button>
+            </div>
+        </div>
+
+        <div class="room-gallery-gallery-wrapper">
+            <div class="room-gallery-carousel">
+                <!-- Room 1: Twin Room -->
+                <div class="room-card-item" data-room-id="twin-room">
+                    <div class="room-card-header">
+                        <img src="assets/img/room/room1.jpg" alt="Twin Room" class="room-img">
+                        <span class="room-price">$92/- <br> <span>Per Night</span></span>
+                    </div>
+                    <div class="room-card-info">
+                        <h3>Twin Room</h3>
+                        <p>Discover the perfect harmony of comfort and convenience in our Twin rooms. Ideal for friends,
+                            family, or colleagues.</p>
+                        <div class="room-card-footer">
+                            <button class="btn btn-check-availability">Check Availability</button>
+                            <div class="room-icons">
+                                <i class="fas fa-user-friends" title="2 Guests"></i>
+                                <i class="fas fa-bed" title="1 Bed"></i>
+                                <i class="fas fa-wifi" title="Wi-Fi"></i>
+                                <i class="fas fa-tv" title="TV"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 2: Deluxe Room -->
+                <div class="room-card-item" data-room-id="deluxe-room">
+                    <div class="room-card-header">
+                        <img src="assets/img/room/room2.jpg" alt="Deluxe Room" class="room-img">
+                        <span class="room-price">$72/- <br> <span>Per Night</span></span>
+                    </div>
+                    <div class="room-card-info">
+                        <h3>Deluxe Room</h3>
+                        <p>Welcome to our Deluxe Room, where luxury meets comfort in a spacious setting. Ideal for
+                            couples seeking a peaceful retreat.</p>
+                        <div class="room-card-footer">
+                            <button class="btn btn-check-availability">Check Availability</button>
+                            <div class="room-icons">
+                                <i class="fas fa-user-friends" title="2 Guests"></i>
+                                <i class="fas fa-bath" title="Private Bathroom"></i>
+                                <i class="fas fa-utensils" title="Dining"></i>
+                                <i class="fas fa-coffee" title="Coffee Maker"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 3: Single Room -->
+                <div class="room-card-item" data-room-id="single-room">
+                    <div class="room-card-header">
+                        <img src="assets/img/room/room3.jpg" alt="Single Room" class="room-img">
+                        <span class="room-price">$55/- <br> <span>Per Night</span></span>
+                    </div>
+                    <div class="room-card-info">
+                        <h3>Single Room</h3>
+                        <p>A cozy and efficient choice for the solo traveler. Enjoy all the essential comforts in a
+                            beautifully designed space.</p>
+                        <div class="room-card-footer">
+                            <button class="btn btn-check-availability">Check Availability</button>
+                            <div class="room-icons">
+                                <i class="fas fa-user" title="1 Guest"></i>
+                                <i class="fas fa-bed" title="1 Bed"></i>
+                                <i class="fas fa-wifi" title="Wi-Fi"></i>
+                                <i class="fas fa-phone" title="Telephone"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 4: Family Suite -->
+                <div class="room-card-item" data-room-id="family-suite">
+                    <div class="room-card-header">
+                        <img src="assets/img/room/room4.jpg" alt="Family Suite" class="room-img">
+                        <span class="room-price">$145/- <br> <span>Per Night</span></span>
+                    </div>
+                    <div class="room-card-info">
+                        <h3>Family Suite</h3>
+                        <p>Spacious accommodation perfect for families. Features separate bedrooms and a comfortable
+                            living area for quality family time.</p>
+                        <div class="room-card-footer">
+                            <button class="btn btn-check-availability">Check Availability</button>
+                            <div class="room-icons">
+                                <i class="fas fa-users" title="4 Guests"></i>
+                                <i class="fas fa-bed" title="2 Beds"></i>
+                                <i class="fas fa-couch" title="Living Area"></i>
+                                <i class="fas fa-baby" title="Kid-Friendly"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 5: Executive Suite -->
+                <div class="room-card-item" data-room-id="executive-suite">
+                    <div class="room-card-header">
+                        <img src="assets/img/room/room5.jpg" alt="Executive Suite" class="room-img">
+                        <span class="room-price">$210/- <br> <span>Per Night</span></span>
+                    </div>
+                    <div class="room-card-info">
+                        <h3>Executive Suite</h3>
+                        <p>Premium accommodation for business travelers. Includes a dedicated workspace, meeting area,
+                            and executive amenities.</p>
+                        <div class="room-card-footer">
+                            <button class="btn btn-check-availability">Check Availability</button>
+                            <div class="room-icons">
+                                <i class="fas fa-user-tie" title="Business"></i>
+                                <i class="fas fa-desktop" title="Work Desk"></i>
+                                <i class="fas fa-wifi" title="High-Speed Wi-Fi"></i>
+                                <i class="fas fa-concierge-bell" title="Priority Service"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Room 6: Presidential Suite -->
+                <div class="room-card-item" data-room-id="presidential-suite">
+                    <div class="room-card-header">
+                        <img src="assets/img/room/room6.jpg" alt="Presidential Suite" class="room-img">
+                        <span class="room-price">$350/- <br> <span>Per Night</span></span>
+                    </div>
+                    <div class="room-card-info">
+                        <h3>Presidential Suite</h3>
+                        <p>Ultimate luxury experience with panoramic views, separate living and dining areas, and
+                            exclusive butler service.</p>
+                        <div class="room-card-footer">
+                            <button class="btn btn-check-availability">Check Availability</button>
+                            <div class="room-icons">
+                                <i class="fas fa-crown" title="Luxury"></i>
+                                <i class="fas fa-wine-glass-alt" title="Minibar"></i>
+                                <i class="fas fa-hot-tub" title="Jacuzzi"></i>
+                                <i class="fas fa-umbrella-beach" title="Balcony"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container testimonials-container">
+            <div class="testimonials-header">
+                <p class="testimonials-label">Testimonials</p>
+                <h2>Every stay has a story</h2>
+            </div>
+            <div class="testimonials-carousel-controls">
+                <button class="carousel-arrow control-prev-testimonial" id="testimonial-prev">❮</button>
+                <button class="carousel-arrow control-next-testimonial" id="testimonial-next">❯</button>
+            </div>
+        </div>
+
+        <div class="container testimonials-wrapper">
+            <div class="testimonials-carousel-track">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Our stay at Booking.com was nothing short of extraordinary. The
+                        attention to detail in the luxurious accommodations, the impeccable service, and the stunning
+                        views made our vacation truly unforgettable."</p>
+                    <div class="reviewer-info">
+                        <img src="assets/img/testimonials/person1.jpg" alt="Melissa Adam" class="reviewer-avatar">
+                        <div>
+                            <h4>Melissa Adam</h4>
+                            <p class="reviewer-title">CEO</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"I've never experienced such warm and personalized service as I did at
+                        Booking.com. The staff went above and beyond to ensure a cozy stay. I was even free from the
+                        challenge of keeping the housekeeping perfect."</p>
+                    <div class="reviewer-info">
+                        <img src="assets/img/testimonials/person2.jpg" alt="Ricky Smith" class="reviewer-avatar">
+                        <div>
+                            <h4>Ricky Smith</h4>
+                            <p class="reviewer-title">Founder</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Traveling with young children can be a challenge, but Booking.com made
+                        it a breeze. The family-friendly amenities, from the kids' club access to the thoughtful meals
+                        and activities, made our stay stress-free."</p>
+                    <div class="reviewer-info">
+                        <img src="assets/img/testimonials/person3.jpg" alt="Leslie H Jay" class="reviewer-avatar">
+                        <div>
+                            <h4>Leslie H Jay</h4>
+                            <p class="reviewer-title">CMO</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"As a business traveler, I appreciate efficiency and comfort.
+                        Booking.com
+                        delivered both exceptionally. The high-speed internet, comfortable work desk, and 24-hour room
+                        service made my work trip productive and stress-free."</p>
+                    <div class="reviewer-info">
+                        <img src="assets/img/testimonials/person4.jpg" alt="David Chen" class="reviewer-avatar">
+                        <div>
+                            <h4>David Chen</h4>
+                            <p class="reviewer-title">COO</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"The attention to detail at Booking.com is remarkable. From the
+                        luxurious
+                        bedding to the exquisite dining options, every aspect of our anniversary stay was perfect. We'll
+                        definitely be returning for future celebrations!"</p>
+                    <div class="reviewer-info">
+                        <img src="assets/img/testimonials/person5.jpg" alt="Sophia Martinez" class="reviewer-avatar">
+                        <div>
+                            <h4>Sophia Martinez</h4>
+                            <p class="reviewer-title">Marketing Director</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Booking.com transformed our family reunion into an unforgettable
+                        experience. The Family Suite was spacious, the staff went out of their way to accommodate our
+                        needs,
+                        and the children's activities kept everyone entertained."</p>
+                    <div class="reviewer-info">
+                        <img src="assets/img/testimonials/person6.jpg" alt="Robert Johnson" class="reviewer-avatar">
+                        <div>
+                            <h4>Robert Johnson</h4>
+                            <p class="reviewer-title">Senior Engineer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section">
+        <div class="container team-container-centered">
+            <div class="team-text-content-centered">
+                <p class="team-label">Our People</p>
+                <h2>The Heart of Every<br>Great Stay</h2>
+            </div>
+
+            <div class="team-grid-horizontal">
+                <div class="team-member-card">
+                    <img src="assets/img/team/person1.jpg" alt="Patrick Wilson" class="team-member-img">
+                    <h4>Patrick Wilson</h4>
+                    <p class="member-title">General Manager</p>
+                </div>
+
+                <div class="team-member-card">
+                    <img src="assets/img/team/person2.jpg" alt="Rivers Cuomo" class="team-member-img">
+                    <h4>Rivers Cuomo</h4>
+                    <p class="member-title">Head of Operations</p>
+                </div>
+
+                <div class="team-member-card">
+                    <img src="assets/img/team/person3.jpg" alt="Matt Sharp" class="team-member-img">
+                    <h4>Matt Sharp</h4>
+                    <p class="member-title">Supervisor</p>
+                </div>
+
+                <div class="team-member-card">
+                    <img src="assets/img/team/person4.jpg" alt="Brian Bell" class="team-member-img">
+                    <h4>Brian Bell</h4>
+                    <p class="member-title">Guest Relation Officer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section class="special-offers-section">
+        <div class="container special-offers-container">
+            <div class="offers-text-content">
+                <h2>Indulge In Luxury for Less with Our Special Offers</h2>
+                <p>Experience luxurious accommodations, impeccable service, and world-class amenities that our hoteliers
+                    offer, all at a fraction of the expense.</p>
+            </div>
+
+            <div class="contact-box-content">
+                <div class="box-logo-group">
+                    <i class="fas fa-gem box-logo-icon logo-one"></i>
+                    <i class="fas fa-key box-logo-icon logo-two"></i>
+                </div>
+                <p class="box-label">DIRECTOR RESERVATION</p>
+                <a href="tel:+8882223333" class="box-phone-number">(888) 222 3333</a>
+            </div>
+        </div>
+
+        <div class="container package-deals-container">
+            <div class="deal-card weekend-deal">
+                <img src="assets/img/offers/weekend.jpg" alt="Weekend Getaway Package" class="deal-img">
+                <div class="deal-overlay">
+                    <span class="discount-badge">20% Off</span>
+                    <h3 class="deal-title">Weekend getaway package</h3>
+                </div>
+            </div>
+
+            <div class="deal-card family-deal">
+                <img src="assets/img/offers/family.jpg" alt="Family Vacation Deal" class="deal-img">
+                <div class="deal-overlay">
+                    <span class="discount-badge">35% Off</span>
+                    <h3 class="deal-title">Family vacation deal</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Contact Section -->
+    <section class="reservation-contact-section">
+        <div class="container reservation-container">
+            <div class="reservation-text-content">
+                <h2>Make your Reservation today and create lasting memories</h2>
+                <p>Make the reservation you deserve! We have made it simple to book your destination and ensure that
+                    every detail of your stay is effortlessly taken care of.</p>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <div class="contact-form-box">
+                    <h4>Get in Touch</h4>
+                    <form class="reservation-form">
+                        <input type="text" placeholder="Your Name" required>
+                        <input type="email" placeholder="Email Address" required>
+                        <input type="date" placeholder="Check In" required>
+                        <input type="date" placeholder="Check Out" required>
+                        <textarea placeholder="Message"></textarea>
+                        <button type="submit" class="btn btn-submit-message">Send a Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-top-content">
+            <div class="footer-col footer-col-info">
+                <h4 class="footer-logo">Booking.com</h4>
+                <p>Experience the finest hospitality at the best locations around the world. We offer services that
+                    provide value creation and reputation.</p>
+                <div class="subscribe-form">
+                    <input type="email" placeholder="Your Email Address">
+                    <button class="btn btn-subscribe"><i class="fas fa-paper-plane"></i></button>
+                </div>
+                <div class="follow-us">
+                    <p>Follow Us</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-square-x-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Service</h4>
+                <ul>
+                    <li><a href="#">Guest Services</a></li>
+                    <li><a href="#">Room Reservation</a></li>
+                    <li><a href="#">Airport Shuttle</a></li>
+                    <li><a href="#">Hotel Deals</a></li>
+                    <li><a href="#">Insights</a></li>
+                    <li><a href="#">Knowledge Center</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>New York</h4>
+                <address>
+                    <p>New York, 10018<br>
+                        Fifth Avenue - West Street</p>
+                    <a href="mailto:info@booking.com">info@booking.com</a><br>
+                    <a href="tel:+1234567890">+1 234 567 890</a>
+                </address>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 Booking.com - All Right Reserved</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="assets/js/amenities.js"></script>
+    <script src="assets/js/amenities-mobile.js"></script>
+    <script src="assets/js/amenities-carousel.js"></script>
+</body>
+
+</html>
